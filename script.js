@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         initHomeAnimations();
                     } else if (targetId === "gallery") {
                         initGalleryAnimations();
+                    } else if (targetId === "game") {
+                        initGameAnimations();
                     }
                     
                     // Scroll to top
@@ -129,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ScrollTrigger.refresh();
 
         // Gallery Title
-        gsap.fromTo(".section-title", 
+        gsap.fromTo("#gallery .section-title", 
             { opacity: 0, y: 30 },
             { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", delay: 0.2 }
         );
@@ -152,6 +154,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
         });
+    }
+
+    function initGameAnimations() {
+        // Game Title
+        gsap.fromTo("#game .section-title", 
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", delay: 0.2 }
+        );
+
+        // Game Cards Stagger
+        gsap.fromTo(".game-card",
+            { opacity: 0, y: 50 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.15,
+                ease: "power2.out",
+                delay: 0.4
+            }
+        );
     }
 
     // Interactive Hover on Logo
